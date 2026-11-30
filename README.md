@@ -3,12 +3,15 @@
 <img src="assets/header.svg" alt="Michael Dallman, computedocean, Cloud and Systems Engineer" width="100%" />
 
 <a href="https://github.com/computedocean">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=00F7FF&center=true&vCenter=true&width=640&lines=Cloud+%26+Systems+Engineer;28%2B+years+in+IT;Azure+%26+M365+Engineer;Infrastructure+person+building+AI+agents;San+Antonio%2C+Texas+%F0%9F%A4%A0" alt="Typing intro" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=00F7FF&center=true&vCenter=true&width=640&height=50&lines=Cloud+%26+Systems+Engineer;28%2B+years+in+IT;Azure+%26+M365+Engineer;Infrastructure+person+building+AI+agents;San+Antonio%2C+Texas+%F0%9F%A4%A0" width="640" height="50" alt="Cloud and Systems Engineer, 28+ years in IT, Azure and M365, building AI agents, San Antonio, Texas" />
 </a>
 
 <br/>
 
-🎤 Attending Microsoft Ignite 2026 (Nov 17–20, digital) — my sessions & notes: https://github.com/computedocean/ignite-2026-notes
+![Open to roles](https://img.shields.io/badge/Open_to-Infrastructure_·_Cloud_·_Systems_roles-2EA043?style=flat-square)
+![Remote or SA](https://img.shields.io/badge/Remote_or-San_Antonio-2EA043?style=flat-square)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Michael_Dallman-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/michael-dallman-21b22355)
+<br/>
 ![Rackspace](https://img.shields.io/badge/Rackspace-16%2B_years-C40022?style=flat-square)
 ![Location](https://img.shields.io/badge/San_Antonio-TX-00B4D8?style=flat-square)
 [![GitHub Universe](https://img.shields.io/badge/GitHub_Universe-2026_Completed-8957E5?style=flat-square&logo=github&logoColor=white)](#-recent-learning)
@@ -68,7 +71,7 @@ I don't believe in one-shot fixes. Reliable software and infrastructure come fro
 <img src="https://skillicons.dev/icons?i=azure,aws,gcp,windows,linux&theme=dark" alt="Cloud and infrastructure" />
 
 **Automation & DevOps**<br/>
-<img src="https://skillicons.dev/icons?i=powershell,py,terraform,docker,git,githubactions&theme=dark" alt="Automation and DevOps" />
+<img src="https://skillicons.dev/icons?i=powershell,py,docker,git,githubactions&theme=dark" alt="Automation and DevOps" />
 
 **AI & Services**<br/>
 <img src="https://skillicons.dev/icons?i=fastapi&theme=dark" alt="FastAPI" />
@@ -84,7 +87,66 @@ I don't believe in one-shot fixes. Reliable software and infrastructure come fro
 CLOUD  +  INFRASTRUCTURE  +  AUTOMATION  +  AI AGENTS  =  INTELLIGENT SYSTEMS
 ```
 
-My main side project is **🤖 CAOS, the Computedocean Agent Operating System**. It's where my infrastructure background meets AI: agent orchestration, persistent memory, tool execution, policy enforcement, human approvals, and audit logging. The goal isn't another chatbot. **It's an operating system for intelligent agents.**
+My main side project is **🤖 CAOS, the Computedocean Agent Operating System**. It's where my infrastructure background meets AI: agent orchestration, persistent memory, tool execution, policy enforcement, human approvals, and audit logging. The goal isn't another chatbot. **It's an operating system for intelligent agents.** (CAOS is private while I build it out.)
+
+### 📡 Live Ops Board
+
+<div align="center">
+  <a href="https://github.com/computedocean/fork-sync-agent">
+    <img src="assets/ops-board.svg" alt="Live ops board: fork fleet health, fork-sync-agent run history, newest Tech-Demo-BOT builds, and 30-day activity" width="100%" />
+  </a>
+</div>
+
+My agents run every day, and this board shows their real numbers. A GitHub Action rebuilds it nightly from the GitHub API.
+
+<!-- OPS-BOARD:START -->
+_Fork fleet: 401/402 tracking upstream · fork-sync-agent: 29/30 recent runs OK · Tech-Demo-BOT: 21 demos · last 30 days: 122 commits, 36 PRs · updated 2026-11-30._
+<!-- OPS-BOARD:END -->
+
+### 🛠️ Featured Projects
+
+<div align="center">
+  <a href="https://github.com/computedocean/Imperial-Base">
+    <img src="assets/imperial-base.webp" width="100%" alt="Imperial-Base: a cinematic camera sweeps over a 3D desert garrison where Claude Code agents work as base personnel" />
+  </a>
+  <br/>
+  <sub><b><a href="https://github.com/computedocean/Imperial-Base">Imperial-Base</a></b>: my Claude Code agents, live as personnel in a 3D base. React, three.js, FastAPI, 100% local.</sub>
+</div>
+
+<br/>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>🔁 <a href="https://github.com/computedocean/fork-sync-agent">fork-sync-agent</a></b> · Python<br/>
+      An agent that keeps every fork I own in sync with upstream. It follows my ops loop: <b>inspect, act, verify, report</b>.
+    </td>
+    <td width="50%" valign="top">
+      <b>🏯 <a href="https://github.com/computedocean/Imperial-Base">Imperial-Base</a></b> · TypeScript<br/>
+      The clip above. Each Claude Code session walks to the department that matches its work and flags you when it needs a permission.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>🧪 <a href="https://github.com/computedocean/Tech-Demo-BOT">Tech-Demo-BOT</a></b> · TypeScript<br/>
+      One new library or tool each weekday, scouted and built as a small working MVP. A habit of shipping, not just reading.
+    </td>
+    <td width="50%" valign="top">
+      <b>🤖 <a href="https://github.com/computedocean/githubagents">githubagents</a></b> · Python<br/>
+      A library of specialist GitHub Copilot custom agents, each built for one kind of work and picked from the Agents tab.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>🔍 <a href="https://github.com/computedocean/Magnet-RESPONSE-PowerShell">Magnet-RESPONSE-PowerShell</a></b> · PowerShell<br/>
+      Enterprise-scale forensic collection: triage artifacts, memory capture, and audit logs to a network share.
+    </td>
+    <td width="50%" valign="top">
+      <b>🥋 <a href="https://github.com/computedocean/Amazonwarriorbjj.com">Amazonwarriorbjj.com</a></b> · HTML<br/>
+      The website for Amazon Warriors BJJ, a Brazilian jiu-jitsu gym in San Antonio.
+    </td>
+  </tr>
+</table>
 
 ### 🎓 Recent Learning
 
@@ -92,7 +154,7 @@ My main side project is **🤖 CAOS, the Computedocean Agent Operating System**.
   <tr>
     <td width="200" align="center">
       <a href="https://github.com/computedocean/virtual-universe-26">
-        <img src="assets/virtual-universe-26-badge.gif" width="180" alt="Completion badge: Congratulations @computedocean, you finished Virtual Universe '26" />
+        <img src="assets/virtual-universe-26-badge.webp" width="180" height="326" alt="Completion badge: Congratulations @computedocean, you finished Virtual Universe '26" />
       </a>
     </td>
     <td>
@@ -100,14 +162,18 @@ My main side project is **🤖 CAOS, the Computedocean Agent Operating System**.
       Hands-on with GitHub's newest agent-era features: <b>stacked pull requests</b>, <b>Copilot agents and automations</b>, and <b>AI-powered security</b> like AI Scan and package firewall.
     </td>
   </tr>
+  <tr>
+    <td width="200" align="center">🎤</td>
+    <td>
+      <b>Microsoft Ignite 2026</b> · attended (digital), November 2026<br/><br/>
+      Sessions and takeaways: <a href="https://github.com/computedocean/ignite-2026-notes">ignite-2026-notes</a>
+    </td>
+  </tr>
 </table>
 
 ## 📊 Activity
 
 <div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=computedocean&theme=tokyonight&show_icons=true&hide_border=true&include_all_commits=true&bg_color=0d1117&title_color=00F7FF&icon_color=00F7FF" alt="GitHub stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=computedocean&theme=tokyonight&layout=compact&hide_border=true&langs_count=8&bg_color=0d1117&title_color=00F7FF" alt="Top languages" />
 
 <img width="100%" src="https://streak-stats.demolab.com/?user=computedocean&theme=tokyonight&hide_border=true&background=0d1117&ring=00F7FF&fire=00F7FF&currStreakLabel=00F7FF" alt="Contribution streak" />
 
@@ -125,9 +191,15 @@ When I'm not building, I'm usually gaming on Xbox or streaming on Twitch. Come s
 
 [![Twitch](https://img.shields.io/badge/Twitch-computedocean-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv/computedocean)
 
+## 📫 Get in Touch
+
+Hiring for infrastructure, cloud, or systems work? I'd like to hear from you.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/michael-dallman-21b22355)
+
 <div align="center">
 
-### ⚡ Infrastructure roots. AI-agent future.
+### ⚡ Infrastructure roots. AI-agent future
 
 ![Profile Views](https://komarev.com/ghpvc/?username=computedocean&color=0072C6&style=flat-square&label=visitors)
 
