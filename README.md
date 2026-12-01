@@ -196,7 +196,7 @@ When I'm not building, I'm usually gaming on Xbox or streaming on Twitch. Come s
 <div align="center">
 
 <a href="https://www.youtube.com/watch?v=3n1mATfql9E">
-  <img src="https://img.youtube.com/vi/3n1mATfql9E/maxresdefault.jpg" width="480" alt="RAIDERS COME by Zeii Lill: album art. Click to play on YouTube." />
+  <img src="assets/theme-music.jpg" width="300" height="300" alt="RAIDERS COME by Zeii Lill: album art. Click to play on YouTube." />
 </a>
 
 **RAIDERS COME** · Zeii Lill<br/>
