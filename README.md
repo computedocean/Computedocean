@@ -187,15 +187,7 @@ _Fork fleet: 401/402 tracking upstream · fork-sync-agent: 29/30 recent runs OK 
 
 ## 🎮 Off the Clock
 
-<div align="center">
-  <a href="https://www.youtube.com/watch?v=dkXJiFCsXnI&t=96s">
-    <img src="https://img.youtube.com/vi/dkXJiFCsXnI/hqdefault.jpg" width="480" alt="Mortal Kombat (1995): Scorpion and Sub-Zero face off. Click to watch on YouTube from 1:36." />
-  </a>
-  <br/>
-  <sub>▶ <b>Mortal Kombat (1995)</b>: Scorpion &amp; Sub-Zero. Click to watch from 1:36.</sub>
-</div>
-
-When I'm not building, I'm gaming on Xbox or streaming on Twitch. **Favorite game: Mortal Kombat.** Come say hi or send me a match.
+When I'm not building, I'm gaming on Xbox or streaming on Twitch. **Favorite game: [Mortal Kombat](https://www.mortalkombat.com/en-us).** Come say hi or send me a match.
 
 [![Xbox](https://img.shields.io/badge/Xbox-computedocean-107C10?style=for-the-badge&logo=xbox&logoColor=white)](https://www.xbox.com/en-US/play/user/computedocean)
 [![Twitch](https://img.shields.io/badge/Twitch-computedocean-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv/computedocean)
