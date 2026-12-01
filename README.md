@@ -195,16 +195,14 @@ When I'm not building, I'm usually gaming on Xbox or streaming on Twitch. Come s
 
 <div align="center">
 
-<!--
-  VIDEO GOES HERE.
-  GitHub only plays videos uploaded through its web editor:
-  1. Open this README on github.com and click the pencil (Edit).
-  2. Drag your .mp4 (under ~10 MB) onto this spot.
-  3. GitHub inserts a https://github.com/user-attachments/assets/... link on its own line;
-     that line becomes a video player with sound. Delete this comment after.
--->
+<a href="https://www.youtube.com/watch?v=3n1mATfql9E">
+  <img src="https://img.youtube.com/vi/3n1mATfql9E/maxresdefault.jpg" width="480" alt="RAIDERS COME by Zeii Lill: album art. Click to play on YouTube." />
+</a>
 
-*Press play: the soundtrack I build agents to.* 🎧
+**RAIDERS COME** · Zeii Lill<br/>
+*The soundtrack I build agents to.* 🎧
+
+[![Play on YouTube](https://img.shields.io/badge/▶_Play_on-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=3n1mATfql9E)
 
 </div>
 
