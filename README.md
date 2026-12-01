@@ -191,6 +191,23 @@ When I'm not building, I'm usually gaming on Xbox or streaming on Twitch. Come s
 
 [![Twitch](https://img.shields.io/badge/Twitch-computedocean-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv/computedocean)
 
+## 🎵 Theme Music
+
+<div align="center">
+
+<!--
+  VIDEO GOES HERE.
+  GitHub only plays videos uploaded through its web editor:
+  1. Open this README on github.com and click the pencil (Edit).
+  2. Drag your .mp4 (under ~10 MB) onto this spot.
+  3. GitHub inserts a https://github.com/user-attachments/assets/... link on its own line;
+     that line becomes a video player with sound. Delete this comment after.
+-->
+
+*Press play: the soundtrack I build agents to.* 🎧
+
+</div>
+
 ## 📫 Get in Touch
 
 Hiring for infrastructure, cloud, or systems work? I'd like to hear from you.
