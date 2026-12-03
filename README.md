@@ -100,7 +100,7 @@ My main side project is **🤖 CAOS, the Computedocean Agent Operating System**.
 My agents run every day, and this board shows their real numbers. A GitHub Action rebuilds it nightly from the GitHub API.
 
 <!-- OPS-BOARD:START -->
-_Fork fleet: 404/405 tracking upstream · fork-sync-agent: 29/30 recent runs OK · Tech-Demo-BOT: 24 demos · last 30 days: 135 commits, 27 PRs · updated 2026-12-02._
+_Fork fleet: 406/407 tracking upstream · fork-sync-agent: 29/30 recent runs OK · Tech-Demo-BOT: 25 demos · last 30 days: 136 commits, 28 PRs · updated 2026-12-03._
 <!-- OPS-BOARD:END -->
 
 ### 🛠️ Featured Projects
