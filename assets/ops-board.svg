@@ -13,35 +13,35 @@
 <rect width="380" height="134" rx="10" fill="#0D1B26" stroke="#1F3A4A"/>
 <circle cx="18" cy="20" r="4" fill="#2EA043"/>
 <text x="30" y="24" fill="#8B949E" font-size="11" letter-spacing="2">FORK FLEET</text>
-<text x="16" y="52" fill="#E6EDF3" font-size="20" font-weight="700">406/407 tracking upstream</text>
-<text x="16" y="81" fill="#8B949E" font-size="12" font-weight="400">320 identical · 86 behind · 1 upstream gone</text>
+<text x="16" y="52" fill="#E6EDF3" font-size="20" font-weight="700">413/414 tracking upstream</text>
+<text x="16" y="81" fill="#8B949E" font-size="12" font-weight="400">351 identical · 62 behind · 1 upstream gone</text>
 </g><rect x="36" y="168" width="348" height="6" rx="3" fill="#1F3A4A"/>
-<rect x="36" y="168" width="273.6" height="6" rx="3" fill="#00F7FF"/>
-<rect x="309.6" y="168" width="73.5" height="6" rx="3" fill="#0E7490"/>
-<rect x="383.1" y="168" width="0.9" height="6" rx="3" fill="#D29922"/>
+<rect x="36" y="168" width="295.0" height="6" rx="3" fill="#00F7FF"/>
+<rect x="331.0" y="168" width="52.1" height="6" rx="3" fill="#0E7490"/>
+<rect x="383.1" y="168" width="0.8" height="6" rx="3" fill="#D29922"/>
   <g transform="translate(420,64)">
 <rect width="380" height="134" rx="10" fill="#0D1B26" stroke="#1F3A4A"/>
 <circle cx="18" cy="20" r="4" fill="#2EA043"/>
 <text x="30" y="24" fill="#8B949E" font-size="11" letter-spacing="2">FORK-SYNC-AGENT</text>
-<text x="16" y="52" fill="#E6EDF3" font-size="16" font-weight="700">✔ last run OK · Dec 4 14:31 UTC</text>
+<text x="16" y="52" fill="#E6EDF3" font-size="16" font-weight="700">✔ last run OK · Dec 5 15:23 UTC</text>
 <text x="16" y="77" fill="#8B949E" font-size="12" font-weight="400">29/30 recent runs succeeded</text>
-<text x="16" y="98" fill="#00F7FF" font-size="12" font-weight="400">streak: 8 clean runs in a row</text>
+<text x="16" y="98" fill="#00F7FF" font-size="12" font-weight="400">streak: 9 clean runs in a row</text>
 </g>
   <g transform="translate(20,210)">
 <rect width="380" height="134" rx="10" fill="#0D1B26" stroke="#1F3A4A"/>
 <circle cx="18" cy="20" r="4" fill="#2EA043"/>
 <text x="30" y="24" fill="#8B949E" font-size="11" letter-spacing="2">TECH-DEMO-BOT · NEWEST BUILDS</text>
-<text x="16" y="52" fill="#E6EDF3" font-size="20" font-weight="700">25 demos shipped</text>
-<text x="16" y="81" fill="#8B949E" font-size="12" font-weight="400">▸ a2a-relay-desk  2026-12-02</text>
-<text x="16" y="102" fill="#8B949E" font-size="12" font-weight="400">▸ depth-anything-tilt  2026-12-02</text>
-<text x="16" y="123" fill="#8B949E" font-size="12" font-weight="400">▸ archify-diagram-studio  2026-12-01</text>
+<text x="16" y="52" fill="#E6EDF3" font-size="20" font-weight="700">26 demos shipped</text>
+<text x="16" y="81" fill="#8B949E" font-size="12" font-weight="400">▸ pqc-readiness-desk  2026-12-06</text>
+<text x="16" y="102" fill="#8B949E" font-size="12" font-weight="400">▸ a2a-relay-desk  2026-12-02</text>
+<text x="16" y="123" fill="#8B949E" font-size="12" font-weight="400">▸ depth-anything-tilt  2026-12-02</text>
 </g>
   <g transform="translate(420,210)">
 <rect width="380" height="134" rx="10" fill="#0D1B26" stroke="#1F3A4A"/>
 <circle cx="18" cy="20" r="4" fill="#2EA043"/>
 <text x="30" y="24" fill="#8B949E" font-size="11" letter-spacing="2">ACTIVITY · LAST 30 DAYS</text>
-<text x="16" y="52" fill="#E6EDF3" font-size="20" font-weight="700">132 commits · 26 PRs</text>
+<text x="16" y="52" fill="#E6EDF3" font-size="20" font-weight="700">134 commits · 27 PRs</text>
 <text x="16" y="81" fill="#8B949E" font-size="12" font-weight="400">across 5 repositories · 3 issues</text>
-<text x="16" y="102" fill="#00F7FF" font-size="12" font-weight="400">updated 2026-12-05 03:00 UTC by GitHub Actions</text>
+<text x="16" y="102" fill="#00F7FF" font-size="12" font-weight="400">updated 2026-12-06 02:39 UTC by GitHub Actions</text>
 </g>
 </svg>
