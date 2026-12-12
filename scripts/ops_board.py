@@ -19,7 +19,10 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from xml.sax.saxutils import escape
+
+from dive_theme import ALARM, AMBER, FOAM, MIST, TWILIGHT, W, font_css, gauge, water
+from dive_theme import svg as svg_doc
+from dive_theme import t as text
 
 USER = os.environ.get("OPS_USER", "computedocean")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -28,6 +31,9 @@ SVG_PATH = ROOT / "assets" / "ops-board.svg"
 README_PATH = ROOT / "README.md"
 SYNC_REPO = f"{USER}/fork-sync-agent"
 SYNC_WORKFLOW = "sync-forks.yml"
+SYNC_ISSUE_TITLE = "Fork sync: forks need attention"
+SILT_TEXT = "#6F929B"  # small detail text; lighter than the gauge ticks so it stays readable
+SYNC_MAX_AGE_HOURS = 36  # older than this and the last run no longer vouches for the fleet
 DEMO_REPO = f"{USER}/Tech-Demo-BOT"
 START, END = "<!-- OPS-BOARD:START -->", "<!-- OPS-BOARD:END -->"
 
@@ -66,8 +72,17 @@ def graphql(query, **variables):
 
 # ---------------------------------------------------------------- collectors
 
-def fork_fleet():
-    """Count forks that match upstream, are behind it, or lost their upstream."""
+def fork_fleet(agent=None):
+    """Sort forks into: identical to upstream, new upstream commits since the
+    last sync (expected, the next run picks them up), behind (fork-sync-agent
+    could not sync them), or upstream gone.
+
+    fork-sync-agent re-checks every fork right after syncing it and lists the
+    ones it could not bring up to date in its tracking issue. So a fork that
+    is missing commits now, but was not flagged, simply has newer upstream
+    commits than the last run saw. If there is no recent successful run to
+    trust, every fork that is missing commits counts as behind.
+    """
     q = """query($login:String!,$c:String){user(login:$login){repositories(first:50,after:$c,isFork:true,ownerAffiliations:OWNER,privacy:PUBLIC){
       pageInfo{hasNextPage endCursor} nodes{name defaultBranchRef{name} parent{nameWithOwner defaultBranchRef{name}}}}}}"""
     forks, cursor = [], None
@@ -78,21 +93,43 @@ def fork_fleet():
             break
         cursor = page["pageInfo"]["endCursor"]
 
-    def behind(fork):
+    trusted = bool(agent and agent["last_ok"] and agent["fresh"])
+    flagged = flagged_forks() if trusted else set()
+
+    def state(fork):
         parent = fork.get("parent")
         if not parent or not parent.get("defaultBranchRef") or not fork.get("defaultBranchRef"):
             return "orphaned"
-        cmp = api(f"/repos/{parent['nameWithOwner']}/compare/"
-                  f"{parent['defaultBranchRef']['name']}...{USER}:{fork['defaultBranchRef']['name']}")
+        branch = fork["defaultBranchRef"]["name"]
+        # fork-sync-agent syncs a fork's branch from the upstream branch with the
+        # same name, so compare against that one. Fall back to upstream's default
+        # branch when upstream has no branch by that name.
+        cmp = None
+        for upstream_branch in dict.fromkeys([branch, parent["defaultBranchRef"]["name"]]):
+            cmp = api(f"/repos/{parent['nameWithOwner']}/compare/{upstream_branch}...{USER}:{branch}")
+            if cmp is not None:
+                break
         if cmp is None:
             return "unknown"
-        return "in_sync" if cmp.get("behind_by", 0) == 0 else "behind"
+        if cmp.get("behind_by", 0) == 0:
+            return "in_sync"
+        return "behind" if not trusted or fork["name"].lower() in flagged else "fresh"
 
     with ThreadPoolExecutor(max_workers=8) as pool:
-        states = list(pool.map(behind, forks))
-    counts = {k: states.count(k) for k in ("in_sync", "behind", "orphaned", "unknown")}
+        states = list(pool.map(state, forks))
+    counts = {k: states.count(k) for k in ("in_sync", "fresh", "behind", "orphaned", "unknown")}
     counts["total"] = len(forks)
     return counts
+
+
+def flagged_forks():
+    """Names of forks listed in fork-sync-agent's open tracking issue."""
+    issues = api(f"/repos/{SYNC_REPO}/issues?state=open&per_page=100") or []
+    names = set()
+    for issue in issues:
+        if issue.get("title") == SYNC_ISSUE_TITLE and not issue.get("pull_request"):
+            names |= {m.lower() for m in re.findall(r"\[[^\]/]+/([^\]]+)\]\(", issue.get("body") or "")}
+    return names
 
 
 def sync_agent():
@@ -106,7 +143,9 @@ def sync_agent():
         if r["conclusion"] != "success":
             break
         streak += 1
+    age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(runs[0]["updated_at"].replace("Z", "+00:00"))
     return {
+        "fresh": age < dt.timedelta(hours=SYNC_MAX_AGE_HOURS),
         "last_at": runs[0]["updated_at"],
         "last_ok": runs[0]["conclusion"] == "success",
         "ok": sum(r["conclusion"] == "success" for r in runs),
@@ -142,95 +181,90 @@ def activity():
 
 # ---------------------------------------------------------------- rendering
 
-CYAN, GREEN, AMBER, RED, DIM, TEXT = "#00F7FF", "#2EA043", "#D29922", "#F85149", "#8B949E", "#E6EDF3"
-MONO = "'JetBrains Mono','Cascadia Code',Consolas,'SFMono-Regular',Menlo,monospace"
+OK_GREEN = "#5CE0A0"
 
 
 def fmt_time(iso):
     t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
-    return t.strftime("%b %d %H:%M UTC").replace(" 0", " ")
+    return t.strftime("%b %d, %H:%M UTC").replace(" 0", " ")
 
 
-def tile(x, y, w, h, title, status_color, lines):
-    """One panel tile. lines: list of (text, color, size, weight)."""
-    out = [f'<g transform="translate({x},{y})">',
-           f'<rect width="{w}" height="{h}" rx="10" fill="#0D1B26" stroke="#1F3A4A"/>',
-           f'<circle cx="18" cy="20" r="4" fill="{status_color}"/>',
-           f'<text x="30" y="24" fill="{DIM}" font-size="11" letter-spacing="2">{escape(title)}</text>']
-    ty = 52
-    for text, color, size, weight in lines:
-        out.append(f'<text x="16" y="{ty}" fill="{color}" font-size="{size}" font-weight="{weight}">{escape(text)}</text>')
-        ty += size + 9
-    out.append("</g>")
-    return "\n".join(out)
-
-
-def bar(x, y, w, parts):
-    """Stacked horizontal bar. parts: list of (fraction, color)."""
-    out, cx = [f'<rect x="{x}" y="{y}" width="{w}" height="6" rx="3" fill="#1F3A4A"/>'], x
-    for frac, color in parts:
-        seg = round(w * frac, 1)
-        if seg > 0:
-            out.append(f'<rect x="{cx}" y="{y}" width="{seg}" height="6" rx="3" fill="{color}"/>')
-            cx += seg
-    return "\n".join(out)
+def reading(y, name, value, detail, value_color=FOAM):
+    """One instrument reading on the right: name, value, and a quieter detail line."""
+    return "\n".join([
+        f'<line x1="480" y1="{y - 26}" x2="850" y2="{y - 26}" stroke="#1B4560"/>',
+        text(480, y, name, "strong", 15, MIST),
+        text(850, y, value, "mono-medium", 14, value_color, "end"),
+        text(480, y + 22, detail, "text", 13, SILT_TEXT),
+    ])
 
 
 def render(fleet, agent, demo, act, now):
     issues = []
     if fleet["unknown"]:
         issues.append("some forks could not be checked")
+    if fleet["behind"]:
+        issues.append(f"{fleet['behind']} forks need a manual sync")
     if agent and not agent["last_ok"]:
-        issues.append("last sync failed")
-    overall_color, overall = (GREEN, "ALL SYSTEMS NOMINAL") if not issues else (AMBER, "ATTENTION: " + ", ".join(issues).upper())
+        issues.append("the last sync failed")
+    status_color, status = (OK_GREEN, "All systems nominal") if not issues else (AMBER, "Attention: " + ", ".join(issues))
 
-    W, H = 820, 360
+    H = 380
     total = max(fleet["total"], 1)
-    fleet_color = GREEN if fleet["unknown"] == 0 else AMBER
-    t1 = tile(20, 64, 380, 134, "FORK FLEET", fleet_color, [
-        (f"{fleet['in_sync'] + fleet['behind']}/{fleet['total']} tracking upstream", TEXT, 20, 700),
-        (f"{fleet['in_sync']} identical · {fleet['behind']} behind · {fleet['orphaned']} upstream gone", DIM, 12, 400),
-    ]) + bar(36, 168, 348, [(fleet["in_sync"] / total, CYAN), (fleet["behind"] / total, "#0E7490"),
-                            ((fleet["orphaned"] + fleet["unknown"]) / total, AMBER)])
+    tracking = fleet["in_sync"] + fleet["fresh"] + fleet["behind"]
+    trouble = fleet["behind"] + fleet["orphaned"] + fleet["unknown"]
+
+    # Fleet bar: identical, new upstream since the last sync, anything needing a look.
+    bar_x, bar_y, bar_w = 58, 236, 372
+    parts, cx = [f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" rx="2" fill="#123247"/>'], bar_x
+    for count, color in [(fleet["in_sync"], "#7FD8D2"), (fleet["fresh"], "#2A8FA3"), (trouble, AMBER)]:
+        seg = round(bar_w * count / total, 1)
+        if seg > 0:
+            parts.append(f'<rect x="{cx}" y="{bar_y}" width="{seg}" height="8" fill="{color}"/>')
+            cx += seg
+    legend, lx = [], bar_x
+    for label, color in [(f"{fleet['in_sync']} identical", "#7FD8D2"), (f"{fleet['fresh']} new upstream", "#2A8FA3"),
+                         (f"{fleet['behind']} behind", AMBER), (f"{fleet['orphaned']} gone", AMBER)]:
+        legend.append(f'<rect x="{lx}" y="{bar_y + 24}" width="8" height="8" fill="{color}"/>')
+        legend.append(text(lx + 13, bar_y + 32, label, "mono", 12, MIST))
+        lx += 13 + len(label) * 7.3 + 16
 
     if agent:
-        agent_color = GREEN if agent["last_ok"] else RED
-        t2 = tile(420, 64, 380, 134, "FORK-SYNC-AGENT", agent_color, [
-            (f"{'✔ last run OK' if agent['last_ok'] else '✖ last run FAILED'} · {fmt_time(agent['last_at'])}", TEXT, 16, 700),
-            (f"{agent['ok']}/{agent['total']} recent runs succeeded", DIM, 12, 400),
-            (f"streak: {agent['streak']} clean runs in a row", CYAN, 12, 400),
-        ])
+        agent_value = ("last run OK" if agent["last_ok"] else "last run FAILED") + ", " + fmt_time(agent["last_at"])
+        agent_detail = f"{agent['ok']}/{agent['total']} recent runs succeeded, {agent['streak']} clean in a row"
+        agent_color = FOAM if agent["last_ok"] else ALARM
     else:
-        t2 = tile(420, 64, 380, 134, "FORK-SYNC-AGENT", AMBER, [("no completed runs found", DIM, 14, 400)])
+        agent_value, agent_detail, agent_color = "no completed runs found", "", AMBER
+    newest = ", ".join(name for name, _ in demo["latest"]) or "none yet"
+    if len(newest) > 58:
+        newest = newest[:57].rstrip(", ") + "…"
 
-    demo_lines = [(f"{demo['count']} demos shipped", TEXT, 20, 700)]
-    demo_lines += [(f"▸ {name}  {date}", DIM, 12, 400) for name, date in demo["latest"]]
-    t3 = tile(20, 210, 380, 134, "TECH-DEMO-BOT · NEWEST BUILDS", GREEN, demo_lines)
-
-    t4 = tile(420, 210, 380, 134, "ACTIVITY · LAST 30 DAYS", GREEN, [
-        (f"{act['commits']} commits · {act['prs']} PRs", TEXT, 20, 700),
-        (f"across {act['repos']} repositories · {act['issues']} issues", DIM, 12, 400),
-        (f"updated {now.strftime('%Y-%m-%d %H:%M')} UTC by GitHub Actions", CYAN, 12, 400),
+    body = "\n".join([
+        f'<rect width="{W}" height="{H}" fill="url(#bg)"/>',
+        text(58, 58, "Ops board", "strong", 19, FOAM),
+        text(160, 58, "live numbers from the GitHub API, rebuilt after every sync", "text", 14, MIST),
+        f'<circle class="pulse" cx="63" cy="83" r="4.5" fill="{status_color}"/>',
+        text(76, 88, status, "text", 14, status_color),
+        text(54, 190, str(tracking), "display", 104, FOAM, extra='letter-spacing="-1"'),
+        text(54 + len(str(tracking)) * 47 + 12, 190, f"of {fleet['total']}", "display", 44, MIST),
+        text(58, 216, "forks tracking their upstream", "text", 15, MIST),
+        "\n".join(parts), "\n".join(legend),
+        reading(150, "fork-sync-agent", agent_value, agent_detail, agent_color),
+        reading(224, "Tech-Demo-BOT", f"{demo['count']} demos shipped", "newest: " + newest),
+        reading(298, "Last 30 days", f"{act['commits']} commits, {act['prs']} PRs",
+                f"across {act['repos']} repositories, {act['issues']} issues"),
+        text(58, H - 24, f"updated {now.strftime('%Y-%m-%d %H:%M')} UTC by GitHub Actions", "mono", 12, SILT_TEXT),
+        gauge(H, "200 m", "twilight zone"),
     ])
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Live ops board: {escape(overall.lower())}" font-family="{MONO}">
-  <style>
-    .pulse {{ animation: pulse 2.4s ease-in-out infinite; }}
-    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-    @media (prefers-reduced-motion: reduce) {{ .pulse {{ animation: none; }} }}
-  </style>
-  <rect width="{W}" height="{H}" rx="14" fill="#0D1117" stroke="#1F3A4A"/>
-  <text x="20" y="38" fill="{CYAN}" font-size="15" font-weight="700" letter-spacing="3">OPS BOARD</text>
-  <text x="140" y="38" fill="{DIM}" font-size="12">// live from the GitHub API, refreshed daily</text>
-  <circle class="pulse" cx="{W - 24 - len(overall) * 8.3 - 12}" cy="33" r="5" fill="{overall_color}"/>
-  <text x="{W - 24}" y="38" fill="{overall_color}" font-size="12" font-weight="700" text-anchor="end" letter-spacing="1">{escape(overall)}</text>
-  {t1}
-  {t2}
-  {t3}
-  {t4}
-</svg>
-"""
-    summary = (f"_Fork fleet: {fleet['in_sync'] + fleet['behind']}/{fleet['total']} tracking upstream · "
+    css = font_css("display", "text", "strong", "mono", "mono-medium") + """
+.pulse { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }"""
+    svg = svg_doc(H, f"Live ops board. {status}. {tracking} of {fleet['total']} forks tracking upstream.",
+                  css, body, water("bg", TWILIGHT, "#0A2A40"))
+    summary = (f"_Fork fleet: {tracking}/{fleet['total']} tracking upstream "
+               f"({fleet['in_sync']} identical, {fleet['fresh']} with new upstream commits since the last sync, "
+               f"{fleet['behind']} behind) · "
                f"fork-sync-agent: {agent['ok'] if agent else 0}/{agent['total'] if agent else 0} recent runs OK · "
                f"Tech-Demo-BOT: {demo['count']} demos · last 30 days: {act['commits']} commits, {act['prs']} PRs · "
                f"updated {now.strftime('%Y-%m-%d')}._")
@@ -249,7 +283,8 @@ def main():
     if not TOKEN:
         sys.exit("GITHUB_TOKEN is not set.")
     now = dt.datetime.now(dt.timezone.utc)
-    fleet, agent, demo, act = fork_fleet(), sync_agent(), demos(), activity()
+    agent = sync_agent()
+    fleet, demo, act = fork_fleet(agent), demos(), activity()
     svg, summary = render(fleet, agent, demo, act, now)
     SVG_PATH.write_text(svg, encoding="utf-8", newline="\n")
     update_readme(summary)

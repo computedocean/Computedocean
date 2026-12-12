@@ -1,8 +1,10 @@
 name: Ops board
 
 on:
+  repository_dispatch:
+    types: [forks-synced]   # fork-sync-agent sends this as soon as a sync finishes
   schedule:
-    - cron: "30 21 * * *"   # daily, after fork-sync-agent's scheduled run
+    - cron: "30 21 * * *"   # daily fallback in case the dispatch never arrives
   workflow_dispatch:
 
 permissions:
