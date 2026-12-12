@@ -39,17 +39,17 @@
 <text x="413.5" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >2 gone</text>
 <line x1="480" y1="124" x2="850" y2="124" stroke="#1B4560"/>
 <text x="480" y="150" class="strong" font-size="15" fill="#8FB3B8" text-anchor="start" >fork-sync-agent</text>
-<text x="850" y="150" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >last run OK, Dec 12, 2:37 UTC</text>
-<text x="480" y="172" class="text" font-size="13" fill="#6F929B" text-anchor="start" >29/30 recent runs succeeded, 19 clean in a row</text>
+<text x="850" y="150" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >last run OK, Dec 12, 5:48 UTC</text>
+<text x="480" y="172" class="text" font-size="13" fill="#6F929B" text-anchor="start" >29/30 recent runs succeeded, 20 clean in a row</text>
 <line x1="480" y1="198" x2="850" y2="198" stroke="#1B4560"/>
 <text x="480" y="224" class="strong" font-size="15" fill="#8FB3B8" text-anchor="start" >Tech-Demo-BOT</text>
 <text x="850" y="224" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >26 demos shipped</text>
 <text x="480" y="246" class="text" font-size="13" fill="#6F929B" text-anchor="start" >newest: a2a-relay-desk, depth-anything-tilt, nautilus-backtest-lab</text>
 <line x1="480" y1="272" x2="850" y2="272" stroke="#1B4560"/>
 <text x="480" y="298" class="strong" font-size="15" fill="#8FB3B8" text-anchor="start" >Last 30 days</text>
-<text x="850" y="298" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >139 commits, 30 PRs</text>
+<text x="850" y="298" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >141 commits, 31 PRs</text>
 <text x="480" y="320" class="text" font-size="13" fill="#6F929B" text-anchor="start" >across 7 repositories, 4 issues</text>
-<text x="58" y="356" class="mono num" font-size="12" fill="#6F929B" text-anchor="start" >updated 2026-12-12 02:37 UTC by GitHub Actions</text>
+<text x="58" y="356" class="mono num" font-size="12" fill="#6F929B" text-anchor="start" >updated 2026-12-12 05:48 UTC by GitHub Actions</text>
 <line x1="956" y1="18" x2="956" y2="362" stroke="#4C6B76" stroke-width="1"/>
 <line x1="946" y1="24" x2="956" y2="24" stroke="#4C6B76" stroke-width="1"/>
 <line x1="951" y1="36" x2="956" y2="36" stroke="#4C6B76" stroke-width="1"/>
