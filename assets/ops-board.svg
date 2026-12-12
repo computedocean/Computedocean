@@ -26,17 +26,17 @@
 <text x="207" y="190" class="display" font-size="44" fill="#8FB3B8" text-anchor="start" >of 435</text>
 <text x="58" y="216" class="text" font-size="15" fill="#8FB3B8" text-anchor="start" >forks tracking their upstream</text>
 <rect x="58" y="236" width="372" height="8" rx="2" fill="#123247"/>
-<rect x="58" y="236" width="366.9" height="8" fill="#7FD8D2"/>
-<rect x="424.9" y="236" width="3.4" height="8" fill="#2A8FA3"/>
-<rect x="428.29999999999995" y="236" width="1.7" height="8" fill="#FFB547"/>
+<rect x="58" y="236" width="330.1" height="8" fill="#7FD8D2"/>
+<rect x="388.1" y="236" width="40.2" height="8" fill="#2A8FA3"/>
+<rect x="428.3" y="236" width="1.7" height="8" fill="#FFB547"/>
 <rect x="58" y="260" width="8" height="8" fill="#7FD8D2"/>
-<text x="71" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >429 identical</text>
+<text x="71" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >386 identical</text>
 <rect x="181.89999999999998" y="260" width="8" height="8" fill="#2A8FA3"/>
-<text x="194.89999999999998" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >4 new upstream</text>
-<rect x="313.09999999999997" y="260" width="8" height="8" fill="#FFB547"/>
-<text x="326.09999999999997" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >0 behind</text>
-<rect x="400.5" y="260" width="8" height="8" fill="#FFB547"/>
-<text x="413.5" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >2 gone</text>
+<text x="194.89999999999998" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >47 new upstream</text>
+<rect x="320.4" y="260" width="8" height="8" fill="#FFB547"/>
+<text x="333.4" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >0 behind</text>
+<rect x="407.79999999999995" y="260" width="8" height="8" fill="#FFB547"/>
+<text x="420.79999999999995" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >2 gone</text>
 <line x1="480" y1="124" x2="850" y2="124" stroke="#1B4560"/>
 <text x="480" y="150" class="strong" font-size="15" fill="#8FB3B8" text-anchor="start" >fork-sync-agent</text>
 <text x="850" y="150" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >last run OK, Dec 12, 5:48 UTC</text>
@@ -47,9 +47,9 @@
 <text x="480" y="246" class="text" font-size="13" fill="#6F929B" text-anchor="start" >newest: a2a-relay-desk, depth-anything-tilt, nautilus-backtest-lab</text>
 <line x1="480" y1="272" x2="850" y2="272" stroke="#1B4560"/>
 <text x="480" y="298" class="strong" font-size="15" fill="#8FB3B8" text-anchor="start" >Last 30 days</text>
-<text x="850" y="298" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >141 commits, 31 PRs</text>
+<text x="850" y="298" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >142 commits, 31 PRs</text>
 <text x="480" y="320" class="text" font-size="13" fill="#6F929B" text-anchor="start" >across 7 repositories, 4 issues</text>
-<text x="58" y="356" class="mono num" font-size="12" fill="#6F929B" text-anchor="start" >updated 2026-12-12 05:48 UTC by GitHub Actions</text>
+<text x="58" y="356" class="mono num" font-size="12" fill="#6F929B" text-anchor="start" >updated 2026-12-12 11:26 UTC by GitHub Actions</text>
 <line x1="956" y1="18" x2="956" y2="362" stroke="#4C6B76" stroke-width="1"/>
 <line x1="946" y1="24" x2="956" y2="24" stroke="#4C6B76" stroke-width="1"/>
 <line x1="951" y1="36" x2="956" y2="36" stroke="#4C6B76" stroke-width="1"/>
