@@ -1,26 +1,11 @@
 <div align="center">
 
-<img src="assets/header.svg" alt="Michael Dallman, computedocean, Cloud and Systems Engineer" width="100%" />
+<img src="assets/header.svg" alt="Michael Dallman, computedocean. Cloud and systems engineer in San Antonio, Texas. 28 years in IT, now building AI agents that inspect, act and verify their own work." width="100%" />
 
-<a href="https://github.com/computedocean">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=00F7FF&center=true&vCenter=true&width=640&height=50&lines=Cloud+%26+Systems+Engineer;28%2B+years+in+IT;Azure+%26+M365+Engineer;Infrastructure+person+building+AI+agents;San+Antonio%2C+Texas+%F0%9F%A4%A0" width="640" height="50" alt="Cloud and Systems Engineer, 28+ years in IT, Azure and M365, building AI agents, San Antonio, Texas" />
-</a>
-
-<br/>
-
-![Open to roles](https://img.shields.io/badge/Open_to-Infrastructure_·_Cloud_·_Systems_roles-2EA043?style=flat-square)
-![Remote or SA](https://img.shields.io/badge/Remote_or-San_Antonio-2EA043?style=flat-square)
+![Open to roles](https://img.shields.io/badge/Open_to-infrastructure,_cloud_and_systems_roles-1F7A8C?style=flat-square&labelColor=0E3B53)
+![Remote or San Antonio](https://img.shields.io/badge/Remote_or-San_Antonio-1F7A8C?style=flat-square&labelColor=0E3B53)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Michael_Dallman-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/michael-dallman-21b22355)
-<br/>
-![Rackspace](https://img.shields.io/badge/Rackspace-16%2B_years-C40022?style=flat-square)
-[![GitHub Universe](https://img.shields.io/badge/GitHub_Universe-2026_Completed-8957E5?style=flat-square&logo=github&logoColor=white)](#-recent-learning)
 
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="assets/boot.svg" alt="Terminal boot sequence summarizing Michael's career and stack" width="100%" />
 </div>
 
 ## 👋 Hi, I'm Michael
@@ -43,16 +28,16 @@ These days I'm taking that mindset into **cloud automation and AI agent engineer
   </a>
 </div>
 
-My agents run every day, and this board shows their real numbers. A GitHub Action rebuilds it nightly from the GitHub API.
+My agents run every day, and this board shows their real numbers. A GitHub Action rebuilds it from the GitHub API each time the fork sync finishes.
 
 <!-- OPS-BOARD:START -->
-_Fork fleet: 433/435 tracking upstream (411 identical, 22 with new upstream commits since the last sync, 0 behind) · fork-sync-agent: 29/30 recent runs OK · Tech-Demo-BOT: 26 demos · last 30 days: 134 commits, 27 PRs · updated 2026-12-12._
+_Fork fleet: 433/435 tracking upstream (411 identical, 22 with new upstream commits since the last sync, 0 behind) · fork-sync-agent: 29/30 recent runs OK · Tech-Demo-BOT: 26 demos · last 30 days: 134 commits, 28 PRs · updated 2026-12-12._
 <!-- OPS-BOARD:END -->
 
 ## 🧭 Career
 
 <div align="center">
-  <img src="assets/timeline.svg" alt="Career timeline: Rackspace 2007 to 2023, Windows Admin IV, Cavender 2024–2026, now cloud and AI agents" width="100%" />
+  <img src="assets/career.svg" alt="Career: Rackspace 2007 to 2023, 16+ years, up to Windows Admin IV. Cavender Auto Group 2024 to 2026, ran the whole stack solo. Now cloud automation and AI agents." width="100%" />
 </div>
 
 ### ⚡ Quick facts
@@ -70,7 +55,7 @@ off-hrs:  streaming on Twitch · Xbox
 ## 🔄 How I Work
 
 <div align="center">
-  <img src="assets/build-loop.svg" alt="Inspect, plan, implement, verify, review, iterate" width="100%" />
+  <img src="assets/build-loop.svg" alt="How I work: inspect, plan, implement, verify, review, iterate, then round again. Done means verified, not just deployed." width="100%" />
 </div>
 
 I don't believe in one-shot fixes. Reliable software and infrastructure come from **continuous inspection, implementation, verification, and review**. That's how I ran production, and it's how I build now.
@@ -218,10 +203,8 @@ Hiring for infrastructure, cloud, or systems work? I'd like to hear from you.
 
 <div align="center">
 
-### ⚡ Infrastructure roots. AI-agent future
+<a href="https://www.linkedin.com/in/michael-dallman-21b22355"><img src="assets/footer.svg" alt="Infrastructure roots. AI-agent future. Hiring for infrastructure, cloud or systems work? Let's talk on LinkedIn." width="100%" /></a>
 
 ![Profile Views](https://komarev.com/ghpvc/?username=computedocean&color=0072C6&style=flat-square&label=visitors)
-
-<img src="assets/footer.svg" alt="" width="100%" />
 
 </div>
