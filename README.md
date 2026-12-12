@@ -42,15 +42,23 @@ _Fork fleet: 433/435 tracking upstream (429 identical, 4 with new upstream commi
 
 ### ⚡ Quick facts
 
-```yaml
-handle:   computedocean
-based:    San Antonio, Texas 🤠
-roots:    Windows infrastructure
-recent:   Cavender Auto Group · 2024–2026
-loves:    automation that verifies itself
-record:   5 firewalls, 1 weekend
-off-hrs:  streaming on Twitch · Xbox
-```
+<table>
+  <tr>
+    <td width="50%" valign="top"><b>handle:</b><br/>computedocean</td>
+    <td width="50%" valign="top"><b>based:</b><br/>San Antonio, Texas 🤠</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b>roots:</b><br/>Windows infrastructure</td>
+    <td width="50%" valign="top"><b>recent:</b><br/>Cavender Auto Group · 2024–2026</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b>loves:</b><br/>automation that verifies itself</td>
+    <td width="50%" valign="top"><b>record:</b><br/>5 firewalls, 1 weekend</td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top"><b>off-hrs:</b><br/>streaming on Twitch · Xbox</td>
+  </tr>
+</table>
 
 ## 🔄 How I Work
 
@@ -62,27 +70,31 @@ I don't believe in one-shot fixes. Reliable software and infrastructure come fro
 
 ## 🧰 Toolbox
 
-<div align="center">
-
-**Cloud & Infra**<br/>
-<img src="https://skillicons.dev/icons?i=azure,aws,gcp,windows,linux&theme=dark" alt="Cloud and infrastructure" />
-
-**Automation & DevOps**<br/>
-<img src="https://skillicons.dev/icons?i=powershell,py,docker,git,githubactions&theme=dark" alt="Automation and DevOps" />
-
-**AI & Services**<br/>
-<img src="https://skillicons.dev/icons?i=fastapi&theme=dark" alt="FastAPI" />
-![Entra](https://img.shields.io/badge/Microsoft_Entra-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
-![Zero Trust](https://img.shields.io/badge/Zero_Trust-FF2D78?style=for-the-badge)
-
-</div>
+<table>
+  <tr>
+    <th width="33%" align="center">Cloud &amp; Infra</th>
+    <th width="33%" align="center">Automation &amp; DevOps</th>
+    <th width="34%" align="center">AI &amp; Services</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="https://skillicons.dev/icons?i=azure,aws,gcp,windows,linux&amp;theme=dark" alt="Cloud and infrastructure" />
+    </td>
+    <td align="center">
+      <img src="https://skillicons.dev/icons?i=powershell,py,docker,git,githubactions&amp;theme=dark" alt="Automation and DevOps" />
+    </td>
+    <td align="center">
+      <img src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" alt="FastAPI" /><br/>
+      <img src="https://img.shields.io/badge/Microsoft_Entra-0078D4?style=for-the-badge&amp;logo=microsoft&amp;logoColor=white" alt="Entra" /><br/>
+      <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&amp;logo=microsoftsqlserver&amp;logoColor=white" alt="SQL Server" /><br/>
+      <img src="https://img.shields.io/badge/Zero_Trust-FF2D78?style=for-the-badge" alt="Zero Trust" />
+    </td>
+  </tr>
+</table>
 
 ## 🚀 Current Focus
 
-```text
-CLOUD  +  INFRASTRUCTURE  +  AUTOMATION  +  AI AGENTS  =  INTELLIGENT SYSTEMS
-```
+<h3 align="center">CLOUD  +  INFRASTRUCTURE  +  AUTOMATION  +  AI AGENTS  =  INTELLIGENT SYSTEMS</h3>
 
 My main side project is **🤖 CAOS, the Computedocean Agent Operating System**. It's where my infrastructure background meets AI: agent orchestration, persistent memory, tool execution, policy enforcement, human approvals, and audit logging. The goal isn't another chatbot. **It's an operating system for intelligent agents.** (CAOS is private while I build it out.)
 
