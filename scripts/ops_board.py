@@ -28,6 +28,8 @@ SVG_PATH = ROOT / "assets" / "ops-board.svg"
 README_PATH = ROOT / "README.md"
 SYNC_REPO = f"{USER}/fork-sync-agent"
 SYNC_WORKFLOW = "sync-forks.yml"
+SYNC_ISSUE_TITLE = "Fork sync: forks need attention"
+SYNC_MAX_AGE_HOURS = 36  # older than this and the last run no longer vouches for the fleet
 DEMO_REPO = f"{USER}/Tech-Demo-BOT"
 START, END = "<!-- OPS-BOARD:START -->", "<!-- OPS-BOARD:END -->"
 
@@ -66,8 +68,17 @@ def graphql(query, **variables):
 
 # ---------------------------------------------------------------- collectors
 
-def fork_fleet():
-    """Count forks that match upstream, are behind it, or lost their upstream."""
+def fork_fleet(agent=None):
+    """Sort forks into: identical to upstream, new upstream commits since the
+    last sync (expected, the next run picks them up), behind (fork-sync-agent
+    could not sync them), or upstream gone.
+
+    fork-sync-agent re-checks every fork right after syncing it and lists the
+    ones it could not bring up to date in its tracking issue. So a fork that
+    is missing commits now, but was not flagged, simply has newer upstream
+    commits than the last run saw. If there is no recent successful run to
+    trust, every fork that is missing commits counts as behind.
+    """
     q = """query($login:String!,$c:String){user(login:$login){repositories(first:50,after:$c,isFork:true,ownerAffiliations:OWNER,privacy:PUBLIC){
       pageInfo{hasNextPage endCursor} nodes{name defaultBranchRef{name} parent{nameWithOwner defaultBranchRef{name}}}}}}"""
     forks, cursor = [], None
@@ -78,21 +89,43 @@ def fork_fleet():
             break
         cursor = page["pageInfo"]["endCursor"]
 
-    def behind(fork):
+    trusted = bool(agent and agent["last_ok"] and agent["fresh"])
+    flagged = flagged_forks() if trusted else set()
+
+    def state(fork):
         parent = fork.get("parent")
         if not parent or not parent.get("defaultBranchRef") or not fork.get("defaultBranchRef"):
             return "orphaned"
-        cmp = api(f"/repos/{parent['nameWithOwner']}/compare/"
-                  f"{parent['defaultBranchRef']['name']}...{USER}:{fork['defaultBranchRef']['name']}")
+        branch = fork["defaultBranchRef"]["name"]
+        # fork-sync-agent syncs a fork's branch from the upstream branch with the
+        # same name, so compare against that one. Fall back to upstream's default
+        # branch when upstream has no branch by that name.
+        cmp = None
+        for upstream_branch in dict.fromkeys([branch, parent["defaultBranchRef"]["name"]]):
+            cmp = api(f"/repos/{parent['nameWithOwner']}/compare/{upstream_branch}...{USER}:{branch}")
+            if cmp is not None:
+                break
         if cmp is None:
             return "unknown"
-        return "in_sync" if cmp.get("behind_by", 0) == 0 else "behind"
+        if cmp.get("behind_by", 0) == 0:
+            return "in_sync"
+        return "behind" if not trusted or fork["name"].lower() in flagged else "fresh"
 
     with ThreadPoolExecutor(max_workers=8) as pool:
-        states = list(pool.map(behind, forks))
-    counts = {k: states.count(k) for k in ("in_sync", "behind", "orphaned", "unknown")}
+        states = list(pool.map(state, forks))
+    counts = {k: states.count(k) for k in ("in_sync", "fresh", "behind", "orphaned", "unknown")}
     counts["total"] = len(forks)
     return counts
+
+
+def flagged_forks():
+    """Names of forks listed in fork-sync-agent's open tracking issue."""
+    issues = api(f"/repos/{SYNC_REPO}/issues?state=open&per_page=100") or []
+    names = set()
+    for issue in issues:
+        if issue.get("title") == SYNC_ISSUE_TITLE and not issue.get("pull_request"):
+            names |= {m.lower() for m in re.findall(r"\[[^\]/]+/([^\]]+)\]\(", issue.get("body") or "")}
+    return names
 
 
 def sync_agent():
@@ -106,7 +139,9 @@ def sync_agent():
         if r["conclusion"] != "success":
             break
         streak += 1
+    age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(runs[0]["updated_at"].replace("Z", "+00:00"))
     return {
+        "fresh": age < dt.timedelta(hours=SYNC_MAX_AGE_HOURS),
         "last_at": runs[0]["updated_at"],
         "last_ok": runs[0]["conclusion"] == "success",
         "ok": sum(r["conclusion"] == "success" for r in runs),
@@ -180,18 +215,21 @@ def render(fleet, agent, demo, act, now):
     issues = []
     if fleet["unknown"]:
         issues.append("some forks could not be checked")
+    if fleet["behind"]:
+        issues.append(f"{fleet['behind']} forks need a manual sync")
     if agent and not agent["last_ok"]:
         issues.append("last sync failed")
     overall_color, overall = (GREEN, "ALL SYSTEMS NOMINAL") if not issues else (AMBER, "ATTENTION: " + ", ".join(issues).upper())
 
     W, H = 820, 360
     total = max(fleet["total"], 1)
-    fleet_color = GREEN if fleet["unknown"] == 0 else AMBER
+    fleet_color = GREEN if fleet["unknown"] == 0 and fleet["behind"] == 0 else AMBER
+    tracking = fleet["in_sync"] + fleet["fresh"] + fleet["behind"]
     t1 = tile(20, 64, 380, 134, "FORK FLEET", fleet_color, [
-        (f"{fleet['in_sync'] + fleet['behind']}/{fleet['total']} tracking upstream", TEXT, 20, 700),
-        (f"{fleet['in_sync']} identical · {fleet['behind']} behind · {fleet['orphaned']} upstream gone", DIM, 12, 400),
-    ]) + bar(36, 168, 348, [(fleet["in_sync"] / total, CYAN), (fleet["behind"] / total, "#0E7490"),
-                            ((fleet["orphaned"] + fleet["unknown"]) / total, AMBER)])
+        (f"{tracking}/{fleet['total']} tracking upstream", TEXT, 20, 700),
+        (f"{fleet['in_sync']} identical · {fleet['fresh']} new upstream · {fleet['behind']} behind", DIM, 12, 400),
+    ]) + bar(36, 168, 348, [(fleet["in_sync"] / total, CYAN), (fleet["fresh"] / total, "#0E7490"),
+                            ((fleet["behind"] + fleet["orphaned"] + fleet["unknown"]) / total, AMBER)])
 
     if agent:
         agent_color = GREEN if agent["last_ok"] else RED
@@ -230,7 +268,9 @@ def render(fleet, agent, demo, act, now):
   {t4}
 </svg>
 """
-    summary = (f"_Fork fleet: {fleet['in_sync'] + fleet['behind']}/{fleet['total']} tracking upstream · "
+    summary = (f"_Fork fleet: {tracking}/{fleet['total']} tracking upstream "
+               f"({fleet['in_sync']} identical, {fleet['fresh']} with new upstream commits since the last sync, "
+               f"{fleet['behind']} behind) · "
                f"fork-sync-agent: {agent['ok'] if agent else 0}/{agent['total'] if agent else 0} recent runs OK · "
                f"Tech-Demo-BOT: {demo['count']} demos · last 30 days: {act['commits']} commits, {act['prs']} PRs · "
                f"updated {now.strftime('%Y-%m-%d')}._")
@@ -249,7 +289,8 @@ def main():
     if not TOKEN:
         sys.exit("GITHUB_TOKEN is not set.")
     now = dt.datetime.now(dt.timezone.utc)
-    fleet, agent, demo, act = fork_fleet(), sync_agent(), demos(), activity()
+    agent = sync_agent()
+    fleet, demo, act = fork_fleet(agent), demos(), activity()
     svg, summary = render(fleet, agent, demo, act, now)
     SVG_PATH.write_text(svg, encoding="utf-8", newline="\n")
     update_readme(summary)
