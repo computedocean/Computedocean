@@ -13,9 +13,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Michael_Dallman-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/michael-dallman-21b22355)
 <br/>
 ![Rackspace](https://img.shields.io/badge/Rackspace-16%2B_years-C40022?style=flat-square)
-![Location](https://img.shields.io/badge/San_Antonio-TX-00B4D8?style=flat-square)
 [![GitHub Universe](https://img.shields.io/badge/GitHub_Universe-2026_Completed-8957E5?style=flat-square&logo=github&logoColor=white)](#-recent-learning)
-[![Twitch](https://img.shields.io/badge/Twitch-computedocean-9146FF?style=flat-square&logo=twitch&logoColor=white)](https://twitch.tv/computedocean)
 
 </div>
 
@@ -36,6 +34,20 @@ That career taught me how real systems behave. They break in ways nobody planned
 These days I'm taking that mindset into **cloud automation and AI agent engineering**. I'm less interested in AI that writes text and more interested in AI that can **understand, plan, act, verify, and learn** inside real systems, with the guardrails an ops person would insist on.
 
 > **Build intelligent systems that can reason, plan, execute, verify, and continuously improve.**
+
+## 📡 Live Ops Board
+
+<div align="center">
+  <a href="https://github.com/computedocean/fork-sync-agent">
+    <img src="assets/ops-board.svg" alt="Live ops board: fork fleet health, fork-sync-agent run history, newest Tech-Demo-BOT builds, and 30-day activity" width="100%" />
+  </a>
+</div>
+
+My agents run every day, and this board shows their real numbers. A GitHub Action rebuilds it nightly from the GitHub API.
+
+<!-- OPS-BOARD:START -->
+_Fork fleet: 432/434 tracking upstream · fork-sync-agent: 29/30 recent runs OK · Tech-Demo-BOT: 26 demos · last 30 days: 139 commits, 26 PRs · updated 2026-12-11._
+<!-- OPS-BOARD:END -->
 
 ## 🧭 Career
 
@@ -88,20 +100,6 @@ CLOUD  +  INFRASTRUCTURE  +  AUTOMATION  +  AI AGENTS  =  INTELLIGENT SYSTEMS
 ```
 
 My main side project is **🤖 CAOS, the Computedocean Agent Operating System**. It's where my infrastructure background meets AI: agent orchestration, persistent memory, tool execution, policy enforcement, human approvals, and audit logging. The goal isn't another chatbot. **It's an operating system for intelligent agents.** (CAOS is private while I build it out.)
-
-### 📡 Live Ops Board
-
-<div align="center">
-  <a href="https://github.com/computedocean/fork-sync-agent">
-    <img src="assets/ops-board.svg" alt="Live ops board: fork fleet health, fork-sync-agent run history, newest Tech-Demo-BOT builds, and 30-day activity" width="100%" />
-  </a>
-</div>
-
-My agents run every day, and this board shows their real numbers. A GitHub Action rebuilds it nightly from the GitHub API.
-
-<!-- OPS-BOARD:START -->
-_Fork fleet: 432/434 tracking upstream · fork-sync-agent: 29/30 recent runs OK · Tech-Demo-BOT: 26 demos · last 30 days: 139 commits, 26 PRs · updated 2026-12-11._
-<!-- OPS-BOARD:END -->
 
 ### 🛠️ Featured Projects
 
@@ -187,12 +185,15 @@ _Fork fleet: 432/434 tracking upstream · fork-sync-agent: 29/30 recent runs OK 
 
 ## 🎮 Off the Clock
 
+<details>
+<summary><b>Gaming, streaming, and the soundtrack I build to</b></summary>
+
 When I'm not building, I'm gaming on Xbox or streaming on Twitch. **Favorite game: [Mortal Kombat](https://www.mortalkombat.com/en-us).** Come say hi or send me a match.
 
 [![Xbox](https://img.shields.io/badge/Xbox-computedocean-107C10?style=for-the-badge&logo=xbox&logoColor=white)](https://www.xbox.com/en-US/play/user/computedocean)
 [![Twitch](https://img.shields.io/badge/Twitch-computedocean-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://twitch.tv/computedocean)
 
-## 🎵 Theme Music
+### 🎵 Theme Music
 
 <div align="center">
 
@@ -206,6 +207,8 @@ When I'm not building, I'm gaming on Xbox or streaming on Twitch. **Favorite gam
 [![Play on YouTube](https://img.shields.io/badge/▶_Play_on-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=3n1mATfql9E)
 
 </div>
+
+</details>
 
 ## 📫 Get in Touch
 
