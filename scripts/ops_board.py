@@ -75,7 +75,7 @@ def graphql(query, **variables):
 def fork_fleet(agent=None):
     """Sort forks into: identical to upstream, new upstream commits since the
     last sync (expected, the next run picks them up), behind (fork-sync-agent
-    could not sync them), or upstream gone.
+    could not sync them), or upstream gone. Archived forks are left out.
 
     fork-sync-agent re-checks every fork right after syncing it and lists the
     ones it could not bring up to date in its tracking issue. So a fork that
@@ -84,11 +84,12 @@ def fork_fleet(agent=None):
     trust, every fork that is missing commits counts as behind.
     """
     q = """query($login:String!,$c:String){user(login:$login){repositories(first:50,after:$c,isFork:true,ownerAffiliations:OWNER,privacy:PUBLIC){
-      pageInfo{hasNextPage endCursor} nodes{name defaultBranchRef{name} parent{nameWithOwner defaultBranchRef{name}}}}}}"""
+      pageInfo{hasNextPage endCursor} nodes{name isArchived defaultBranchRef{name} parent{nameWithOwner defaultBranchRef{name}}}}}}"""
     forks, cursor = [], None
     while True:
         page = graphql(q, login=USER, c=cursor)["user"]["repositories"]
-        forks += page["nodes"]
+        # Archived forks are retired on purpose; fork-sync-agent skips them too.
+        forks += [f for f in page["nodes"] if not f.get("isArchived")]
         if not page["pageInfo"]["hasNextPage"]:
             break
         cursor = page["pageInfo"]["endCursor"]
