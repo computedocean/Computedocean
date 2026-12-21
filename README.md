@@ -113,6 +113,16 @@ My main side project is **🤖 CAOS, the Computedocean Agent Operating System**.
 <table>
   <tr>
     <td width="50%" valign="top">
+      <b>🛡️ <a href="https://computedocean.github.io/ai-security-intelligence/">AI Security Intelligence</a></b> · Next.js<br/>
+      A sourced field guide to agentic AI security: 15 threats, 7 vendors compared, a 15-layer reference architecture and a hands-on attack simulator. <a href="https://github.com/computedocean/ai-security-intelligence">Code</a>
+    </td>
+    <td width="50%" valign="top">
+      <b>🧊 <a href="https://computedocean.github.io/3d-web-field-guide/">3D Web Field Guide</a></b> · three.js<br/>
+      How to build 3D websites in 2026: a live WebGPU and TSL scene, Higgsfield for AI-made assets, C++ through WebAssembly, and 70 tools mapped. <a href="https://github.com/computedocean/3d-web-field-guide">Code</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <b>🔁 <a href="https://github.com/computedocean/fork-sync-agent">fork-sync-agent</a></b> · Python<br/>
       An agent that keeps every fork I own in sync with upstream. It follows my ops loop: <b>inspect, act, verify, report</b>.
     </td>
