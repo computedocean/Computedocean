@@ -26,19 +26,19 @@
 <text x="207" y="190" class="display" font-size="44" fill="#8FB3B8" text-anchor="start" >of 454</text>
 <text x="58" y="216" class="text" font-size="15" fill="#8FB3B8" text-anchor="start" >forks tracking their upstream</text>
 <rect x="58" y="236" width="372" height="8" rx="2" fill="#123247"/>
-<rect x="58" y="236" width="289.2" height="8" fill="#7FD8D2"/>
-<rect x="347.2" y="236" width="82.8" height="8" fill="#2A8FA3"/>
+<rect x="58" y="236" width="361.3" height="8" fill="#7FD8D2"/>
+<rect x="419.3" y="236" width="10.7" height="8" fill="#2A8FA3"/>
 <rect x="58" y="260" width="8" height="8" fill="#7FD8D2"/>
-<text x="71" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >353 identical</text>
+<text x="71" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >441 identical</text>
 <rect x="181.89999999999998" y="260" width="8" height="8" fill="#2A8FA3"/>
-<text x="194.89999999999998" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >101 new upstream</text>
-<rect x="327.7" y="260" width="8" height="8" fill="#FFB547"/>
-<text x="340.7" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >0 behind</text>
-<rect x="415.1" y="260" width="8" height="8" fill="#FFB547"/>
-<text x="428.1" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >0 gone</text>
+<text x="194.89999999999998" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >13 new upstream</text>
+<rect x="320.4" y="260" width="8" height="8" fill="#FFB547"/>
+<text x="333.4" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >0 behind</text>
+<rect x="407.79999999999995" y="260" width="8" height="8" fill="#FFB547"/>
+<text x="420.79999999999995" y="268" class="mono num" font-size="12" fill="#8FB3B8" text-anchor="start" >0 gone</text>
 <line x1="480" y1="124" x2="850" y2="124" stroke="#1B4560"/>
 <text x="480" y="150" class="strong" font-size="15" fill="#8FB3B8" text-anchor="start" >fork-sync-agent</text>
-<text x="850" y="150" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >last run OK, Dec 21, 14:26 UTC</text>
+<text x="850" y="150" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >last run OK, Dec 22, 13:42 UTC</text>
 <text x="480" y="172" class="text" font-size="13" fill="#6F929B" text-anchor="start" >30/30 recent runs succeeded, 30 clean in a row</text>
 <line x1="480" y1="198" x2="850" y2="198" stroke="#1B4560"/>
 <text x="480" y="224" class="strong" font-size="15" fill="#8FB3B8" text-anchor="start" >Tech-Demo-BOT</text>
@@ -48,7 +48,7 @@
 <text x="480" y="298" class="strong" font-size="15" fill="#8FB3B8" text-anchor="start" >Last 30 days</text>
 <text x="850" y="298" class="mono-medium num" font-size="14" fill="#E6F2EF" text-anchor="end" >87 commits, 17 PRs</text>
 <text x="480" y="320" class="text" font-size="13" fill="#6F929B" text-anchor="start" >across 9 repositories, 6 issues</text>
-<text x="58" y="356" class="mono num" font-size="12" fill="#6F929B" text-anchor="start" >updated 2026-12-22 02:50 UTC by GitHub Actions</text>
+<text x="58" y="356" class="mono num" font-size="12" fill="#6F929B" text-anchor="start" >updated 2026-12-22 13:44 UTC by GitHub Actions</text>
 <line x1="956" y1="18" x2="956" y2="362" stroke="#4C6B76" stroke-width="1"/>
 <line x1="946" y1="24" x2="956" y2="24" stroke="#4C6B76" stroke-width="1"/>
 <line x1="951" y1="36" x2="956" y2="36" stroke="#4C6B76" stroke-width="1"/>
