@@ -101,6 +101,26 @@ My main side project is **🤖 CAOS, the Computedocean Agent Operating System**.
 ### 🛠️ Featured Projects
 
 <div align="center">
+  <img src="assets/cyber-recovery-ops.webp" width="100%" alt="Cyber Recovery Operations Center: a full-color 3D globe with incident markers. The banner reads: demo data, every organization, group and incident here is invented." />
+  <br/>
+  <sub><b>Cyber Recovery Operations Center</b>: the demo copy, where every incident is invented. Earth imagery: NASA Earth Observatory.</sub>
+</div>
+
+<br/>
+
+**🌍 Cyber Recovery Operations Center** · Python, FastAPI, PostGIS, React, MapLibre
+
+Most threat maps stop at "they got hit." This one asks what I'd ask on call: **are they back up, and what's the evidence?** It follows publicly reported cyber incidents from the first report through to recovery.
+
+- **Claims stay claims.** A ransomware gang's post is never shown as a confirmed breach. Every incident keeps its sources, confidence level and verification status.
+- **Recovery needs proof.** Dropping off a leak site doesn't count. An analyst reviews the evidence before anything is marked recovered.
+- **Free and local.** More than 30 free public sources, including CISA, NVD, SEC filings and MITRE ATT&CK, running in Docker on my own PC.
+
+I set the direction and Claude Code does most of the building. It's still early: recovery data is thin, and no one independent has reviewed its security yet. (The code is private for now.)
+
+<br/>
+
+<div align="center">
   <a href="https://github.com/computedocean/Imperial-Base">
     <img src="assets/imperial-base.webp" width="100%" alt="Imperial-Base: a cinematic camera sweeps over a 3D desert garrison where Claude Code agents work as base personnel" />
   </a>
